@@ -10,3 +10,8 @@
   oven 180°C 25-35 menit.
 - Render: GitHub Actions akun agentic697-gif, repo publik, 20 mesin paralel,
   1080x1920 30fps, 3000 frame (100 detik). Tidak di-upload.
+- Versi VO (2026-12-24): VO Indonesia santai gaya chef ngomong sendiri, bukan
+  explainer (vo/script.json + vo/seg1..9.mp3, TTS Muse Brave Cloud
+  avocado_v2:vg_id_m22 speed 105), di-mux di atas final yang sama lewat
+  workflow mode vo (post_vo.py, visual copy, musik/SFX ducking sidechain).
+  Output out/final-vo.mp4 + out/preview-vo-720p.mp4, visual/contact sheet sama.

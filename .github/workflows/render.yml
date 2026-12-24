@@ -4,7 +4,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [stills, full, post]
+        options: [stills, full, post, vo]
         default: stills
       run_id:
         type: string
@@ -107,3 +107,33 @@ jobs:
             final.mp4
             preview-720p.mp4
             contact-sheet.jpg
+  vo-post:
+    if: inputs.mode == 'vo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          name: final-bundle
+          path: bundle
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: mux VO over existing final (visual copy, music/SFX ducked)
+        run: |
+          ls -la bundle/ vo/
+          python3 post_vo.py bundle/final.mp4 final-vo.mp4
+          ffmpeg -v error -y -i final-vo.mp4 -vf scale=720:1280 -c:v libx264 -crf 28 -preset medium -c:a aac -b:a 128k -movflags +faststart preview-vo-720p.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 final-vo.mp4
+          ffmpeg -i final-vo.mp4 -af loudnorm=print_format=json -f null - 2>&1 | tail -n 15
+          md5sum final-vo.mp4 preview-vo-720p.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-vo-bundle
+          path: |
+            final-vo.mp4
+            preview-vo-720p.mp4
