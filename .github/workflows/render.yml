@@ -1,0 +1,109 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [stills, full, post]
+        default: stills
+      run_id:
+        type: string
+        default: ''
+jobs:
+  stills:
+    if: inputs.mode == 'stills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender libegl1 libgl1 libxkbcommon0 xvfb librsvg2-bin python3-pil python3-numpy ffmpeg fonts-montserrat
+          blender --version | head -1
+      - name: assets + build
+        run: |
+          mkdir -p assets/ch assets/fx
+          cd assets && python3 ../kit-src/kit/cast.py ch && python3 ../kit-src/kit/fx.py && cd ..
+          ls assets/ch | wc -l; ls assets/fx
+          python3 assemble.py
+      - name: render stills
+        run: |
+          blender -b --factory-startup -y -P build.py -- stills uji 1:40,1:240,1:520,1:536,1:690,1:960,1:972,1:984,1:1080,1:1410,1:1740,1:2040,1:2370,1:2700,1:2740,1:2752,1:2910 || true
+          ls -la render/; tail -n 50 render/log_*.txt || true
+          test $(ls render/still_*.jpg | wc -l) -eq 17
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills
+          path: render/still_*.jpg
+  chunk:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ["0-149", "150-299", "300-449", "450-599", "600-749", "750-899", "900-1049", "1050-1199", "1200-1349", "1350-1499", "1500-1649", "1650-1799", "1800-1949", "1950-2099", "2100-2249", "2250-2399", "2400-2549", "2550-2699", "2700-2849", "2850-2999"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender libegl1 libgl1 libxkbcommon0 xvfb librsvg2-bin python3-pil python3-numpy ffmpeg fonts-montserrat
+          blender --version | head -1
+      - name: assets + build
+        run: |
+          mkdir -p assets/ch assets/fx
+          cd assets && python3 ../kit-src/kit/cast.py ch && python3 ../kit-src/kit/fx.py && cd ..
+          python3 assemble.py
+      - name: render chunk
+        run: |
+          blender -b --factory-startup -y -P build.py -- anim uji ${{ matrix.chunk }} || true
+          ls -la render/; tail -n 30 render/log_*.txt || true
+          ls render/ch*.mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,width,height -of csv=p=0 render/ch*.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: render/ch*.mp4
+  final:
+    if: always() && (inputs.mode == 'full' || inputs.mode == 'post') && (needs.chunk.result == 'success' || inputs.mode == 'post')
+    needs: chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-pil python3-numpy ffmpeg fonts-montserrat
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'full'
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'post'
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: post + preview + contact sheet
+        run: |
+          ls -la chunks/
+          python3 post.py chunks final.mp4
+          ffmpeg -v error -y -i final.mp4 -vf scale=720:1280 -c:v libx264 -crf 28 -preset medium -c:a aac -b:a 128k -movflags +faststart preview-720p.mp4
+          ffmpeg -v error -y -i final.mp4 -vf "select='eq(n\,240)+eq(n\,690)+eq(n\,1080)+eq(n\,1410)+eq(n\,1740)+eq(n\,2040)+eq(n\,2370)+eq(n\,2700)+eq(n\,2910)',scale=360:640,tile=3x3" -vsync vfr -frames:v 1 contact-sheet.jpg
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate,codec_name -of default=noprint_wrappers=1 final.mp4
+          ffmpeg -i final.mp4 -af loudnorm=print_format=json -f null - 2>&1 | tail -n 15
+          md5sum final.mp4 preview-720p.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-bundle
+          path: |
+            final.mp4
+            preview-720p.mp4
+            contact-sheet.jpg
