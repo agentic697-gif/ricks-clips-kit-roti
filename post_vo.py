@@ -23,7 +23,7 @@ fc.append("".join(f"[v{i}]" for i in range(1, len(segs) + 1))
 fc.append("[0:a]aresample=44100,volume=0.32[bed]")
 fc.append("[bed][vosc]sidechaincompress=threshold=0.01:ratio=12:attack=15:release=450[duck]")
 fc.append(f"[duck][vo]amix=inputs=2:duration=first:normalize=0,"
-          f"volume=1.35,alimiter=limit=0.89,atrim=0:{DUR}[a]")
+          f"volume=1.35,alimiter=limit=0.79,atrim=0:{DUR}[a]")
 
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs,
                 "-filter_complex", ";".join(fc),
