@@ -172,7 +172,6 @@ box("islandtop", -1.02, 1.02, -0.42, 0.44, 0.6, 0.66, STEEL)
 box("islandedge", -1.02, 1.02, -0.44, -0.4, 0.5, 0.66, STEELD)
 for i, (lx, ly) in enumerate(((-0.94, -0.32), (0.94, -0.32), (-0.94, 0.36), (0.94, 0.36))):
     box(f"islandleg{i}", lx - 0.035, lx + 0.035, ly - 0.035, ly + 0.035, 0, 0.6, STEELD)
-box("islandshelf", -0.97, 0.97, -0.36, 0.4, 0.015, 0.04, STEELD)
 for i, bx in enumerate(()):
     b = lcyl(f"shelfbowl{i}", 0.17, 0.11, M(f"shelfM{i}", ["#E8B84A", "#7FB3A8", "#C86A4A", "#E4D4B4"][i], 0.5), r_top=0.2, ink=0.005)
     b.location = (bx, 0.08, 0.32)
@@ -237,32 +236,32 @@ egg_half_r = ball("eggHalfR", 0.07, M("shellM2", "#F6E3C2", 0.5), ink=0.006)
 yolk = ball("yolk", 0.045, M("yolkM", "#F2A81E", 0.35, emit=0.25))
 
 # dough states
-dough_knead = ball("doughKnead", 0.24, DOUGH, ink=0.008); dough_knead.location = (0.18, 0.12, TOP + 0.13)
+dough_knead = ball("doughKnead", 0.17, DOUGH, ink=0.008); dough_knead.location = (0.02, 0.1, TOP + 0.1)
 window_sheet = rbox("windowSheet", -0.2, 0.2, -0.02, 0.02, -0.16, 0.16,
                     M("windowM", "#F7E8C4", 0.6, alpha=0.82), r=0.015, ink=0.005)
-window_sheet.location = (0.18, 0.05, 1.32)
-oil_bowl = bowl_prop("oilBowl", (0.18, 0.14, TOP), 0.3, 0.22, M("oilBowlM", "#3E6B62", 0.5), "#E8C86A", 0.35)
-dough_ball = ball("doughBall", 0.21, DOUGH, ink=0.008); dough_ball.location = (0.18, 0.14, TOP + 0.24)
+window_sheet.location = (0.02, 0.02, 1.24)
+oil_bowl = bowl_prop("oilBowl", (0.02, 0.12, TOP), 0.26, 0.2, M("oilBowlM", "#3E6B62", 0.5), "#E8C86A", 0.35)
+dough_ball = ball("doughBall", 0.155, DOUGH, ink=0.008); dough_ball.location = (0.02, 0.12, TOP + 0.2)
 cloth1 = ball("cloth1", 0.3, mat_stripes("clothM", "#C8322C", "#FFF3D6", 7.0, 0, 0.3, 0.85), ink=0.008)
-cloth1.location = (0.18, 0.14, TOP + 0.3); cloth1.scale = (1, 1, 0.55)
+cloth1.location = (0.02, 0.12, TOP + 0.26); cloth1.scale = (1, 1, 0.55)
 dough_flat = rbox("doughFlat", -0.34, 0.34, -0.24, 0.24, 0, 0.09, DOUGH, r=0.035, ink=0.008)
-dough_flat.location = (0.18, 0.1, TOP)
+dough_flat.location = (0.02, 0.08, TOP)
 dough_piece = ball("doughPiece", 0.15, DOUGH2, ink=0.008); dough_piece.location = (0.62, 0.28, TOP + 0.1)
-scraper = grp("scraper", (0.18, 0.1, TOP + 0.16))
+scraper = grp("scraper", (0.02, 0.08, TOP + 0.16))
 put(lbox("scraperblade", 0.2, 0.02, 0.14, STEEL), scraper, (0, 0, 0))
 put(lcyl("scrapergrip", 0.028, 0.2, WOODL), scraper, (0, 0, 0.1), r=(0, 90, 0))
-pin = grp("rollingPin", (0.18, 0.1, TOP + 0.16))
+pin = grp("rollingPin", (0.02, 0.08, TOP + 0.16))
 put(lcyl("pinbody", 0.055, 0.62, WOODL, ink=0.006), pin, (0, 0, 0), r=(0, 90, 0))
 put(lcyl("pinhandleL", 0.025, 0.16, M("pinHM", "#8A5A2E", 0.6)), pin, (-0.39, 0, 0), r=(0, 90, 0))
 put(lcyl("pinhandleR", 0.025, 0.16, M("pinHM2", "#8A5A2E", 0.6)), pin, (0.39, 0, 0), r=(0, 90, 0))
 roll_cyl = lcyl("doughRoll", 0.11, 0.52, DOUGH, ink=0.008)
-roll_cyl.location = (0.18, 0.1, TOP + 0.11); roll_cyl.rotation_euler = (0, math.radians(90), 0)
-pan = grp("loafPan", (0.6, 0.08, TOP))
+roll_cyl.location = (0.02, 0.08, TOP + 0.11); roll_cyl.rotation_euler = (0, math.radians(90), 0)
+pan = grp("loafPan", (0.42, 0.06, TOP))
 put(rbox("panbody", -0.34, 0.34, -0.19, 0.19, 0, 0.24, STEELD, r=0.025, ink=0.009), pan)
 put(lbox("panrim", 0.74, 0.44, 0.035, STEEL), pan, (0, 0, 0.25))
 pan_dough = put(rbox("panDough", -0.29, 0.29, -0.15, 0.15, 0, 0.16, DOUGH, r=0.06, ink=0.007), pan, (0, 0, 0.14))
 cloth2 = ball("cloth2", 0.29, mat_stripes("clothM2", "#2E7D74", "#FFF3D6", 7.0, 0, 0.3, 0.85), ink=0.008)
-cloth2.location = (0.6, 0.08, TOP + 0.34); cloth2.scale = (1.15, 0.75, 0.5)
+cloth2.location = (0.42, 0.06, TOP + 0.3); cloth2.scale = (1.15, 0.75, 0.5)
 oven_loaf = put(rbox("ovenLoaf", -0.29, 0.29, -0.15, 0.15, 0, 0.2, M("ovenLoafM", "#EFD3A0", 0.8), r=0.07, ink=0.007), pan, (0, 0, 0.16))
 rack = grp("coolRack", (-0.45, 0.05, TOP))
 for i in range(6):
@@ -272,8 +271,8 @@ for i, rx in enumerate((-0.32, 0.32)):
 board = grp("board", (0.22, -0.02, TOP))
 put(rbox("boardtop", -0.55, 0.55, -0.3, 0.3, 0, 0.045, WOODL, r=0.02, ink=0.008), board)
 loaf = grp("finalLoaf", (0.18, 0.02, TOP + 0.05))
-put(rbox("loafbody", -0.34, 0.34, -0.19, 0.19, 0, 0.34, CRUST, r=0.09, ink=0.01), loaf)
-put(rbox("loafscore", -0.26, 0.26, -0.05, 0.05, 0.32, 0.37, M("scoreM", "#E8B878", 0.8), r=0.02), loaf)
+put(rbox("loafbody", -0.28, 0.28, -0.16, 0.16, 0, 0.29, CRUST, r=0.08, ink=0.01), loaf)
+put(rbox("loafscore", -0.21, 0.21, -0.045, 0.045, 0.27, 0.32, M("scoreM", "#E8B878", 0.8), r=0.02), loaf)
 slices = []
 for i in range(4):
     sg = grp(f"slice{i}", (0.62 + i * 0.02, -0.02, TOP + 0.05))
@@ -283,7 +282,7 @@ for i in range(4):
         put(ball(f"pore{i}_{j}", 0.016, M(f"poreM{i}{j}", "#E4C898", 0.95)), sg,
             (-0.055, RND.uniform(-0.12, 0.12), RND.uniform(0.07, 0.27)), sc=(0.4, 1, 1))
     slices.append(sg)
-knife = grp("knife", (0.55, -0.02, TOP + 0.42))
+knife = grp("knife", (0.32, -0.02, TOP + 0.38))
 put(lbox("knifeblade", 0.34, 0.015, 0.07, STEEL), knife, (-0.1, 0, 0))
 put(lbox("knifeedge", 0.34, 0.016, 0.02, STEELD), knife, (-0.1, 0, -0.045))
 put(lcyl("knifehandle", 0.028, 0.2, DARK), knife, (0.17, 0, 0.01), r=(0, 90, 0))
@@ -368,7 +367,6 @@ loc(ING['flour'], [(480, ING_HOME['flour']), (500, (-0.34, 0.28, 0.92)), (545, (
                    (565, (-0.88, 0.36, TOP))])
 rot(ING['flour'], [(480, (0, 0, 0)), (508, (0, 0, -115)), (540, (0, 0, -125)), (560, (0, 0, 0))])
 scl(flour_stream, [(500, (0.2, 0.2, 0.2)), (512, (1, 1, 1)), (542, (1, 1, 1)), (552, (0.1, 0.1, 0.1))])
-dust(s, 520, (-0.34, 0.25, 0.98), n=3, size=0.22)
 scl(mix_contents, [(480, (0.2, 0.2, 0.1)), (545, (1, 1, 0.45))])
 # gula + susu bubuk
 cycle(555, 615, ["pour0", "pour1", "pour2"], 8)
@@ -430,28 +428,27 @@ cycle(900, 1140, ["knead0", "knead1", "knead2", "knead3"], 6); sway(900, 1135, 5
 for f in range(900, 1141, 24):
     scl(dough_knead, [(f, (1.0, 1.0, 0.72)), (f + 12, (1.18, 1.1, 0.52)), (f + 24, (1.0, 1.0, 0.72))])
     rot(dough_knead, [(f, (0, 0, f % 90)), (f + 24, (0, 0, (f % 90) + 28))])
-dust(s, 960, (0.18, 0.1, 0.98), n=3, size=0.22)
 # windowpane
 chef.pose(s, 1140, "window0"); chef.face(s, 1140, "sus")
 cycle(1145, 1235, ["window0", "window1", "window2", "window1"], 11)
 scl(window_sheet, [(1145, (0.55, 1, 0.8)), (1185, (1.0, 1, 1.0)), (1215, (1.25, 1, 1.12)), (1235, (0.7, 1, 0.85))])
-loc(window_sheet, [(1145, (0.18, 0.05, 1.26)), (1215, (0.18, 0.02, 1.36)), (1235, (0.18, 0.05, 1.28))])
+loc(window_sheet, [(1145, (0.02, 0.02, 1.2)), (1215, (0.02, 0.0, 1.28)), (1235, (0.02, 0.02, 1.22))])
 scl(dough_knead, [(1140, (0.75, 0.75, 0.55)), (1235, (0.75, 0.75, 0.55)), (1255, (0.9, 0.9, 0.8))])
 # bulatkan
 cycle(1235, 1260, ["round0", "round1", "round2", "round3"], 6); chef.face(s, 1235, "happy")
 
 # ================================================================ TAHAP 4 fermentasi 1
 cycle(1260, 1320, ["grease0", "grease1", "grease2", "grease1"], 7); chef.face(s, 1260, "happy")
-loc(dough_ball, [(1230, (0.18, 0.12, TOP + 0.16)), (1320, (0.18, 0.12, TOP + 0.16)),
-                 (1355, (0.18, 0.14, TOP + 0.26)), (1560, (0.18, 0.14, TOP + 0.3)),
-                 (1620, (0.18, 0.1, TOP + 0.14))])
+loc(dough_ball, [(1230, (0.02, 0.1, TOP + 0.13)), (1320, (0.02, 0.1, TOP + 0.13)),
+                 (1355, (0.02, 0.12, TOP + 0.22)), (1560, (0.02, 0.12, TOP + 0.26)),
+                 (1620, (0.02, 0.08, TOP + 0.12))])
 scl(dough_ball, [(1230, (0.9, 0.9, 0.8)), (1425, (0.95, 0.95, 0.85)),
                  (1530, (1.55, 1.55, 1.45)), (1560, (1.6, 1.6, 1.5)), (1620, (1.35, 1.35, 0.7))])
 cycle(1320, 1365, ["round0", "round1", "round2", "round3"], 6)
 cycle(1365, 1425, ["cloth0", "cloth1", "cloth2", "cloth1"], 9)
-loc(cloth1, [(1365, (0.18, -0.15, 1.22)), (1400, (0.18, 0.1, TOP + 0.42)), (1425, (0.18, 0.14, TOP + 0.3)),
-             (1530, (0.18, 0.14, TOP + 0.52)), (1545, (0.75, 0.35, TOP + 0.12))])
-scl(cloth1, [(1365, (1, 1, 0.4)), (1425, (1, 1, 0.55)), (1530, (1.35, 1.35, 0.85)), (1545, (0.9, 0.9, 0.35))])
+loc(cloth1, [(1365, (0.02, -0.15, 1.18)), (1400, (0.02, 0.08, TOP + 0.36)), (1425, (0.02, 0.12, TOP + 0.26)),
+             (1530, (0.02, 0.12, TOP + 0.42)), (1545, (0.75, 0.35, TOP + 0.12))])
+scl(cloth1, [(1365, (1, 1, 0.4)), (1425, (1, 1, 0.5)), (1530, (1.3, 1.3, 0.7)), (1545, (0.9, 0.9, 0.35))])
 chef.pose(s, 1425, "hip"); chef.face(s, 1425, "smug")
 cycle(1440, 1530, ["hip", "pointR", "hip", "pointL"], 22)
 for f in range(1425, 1531, 15):
@@ -461,19 +458,19 @@ chef.pose(s, 1530, "cloth1"); chef.face(s, 1535, "shock"); chef.pose(s, 1548, "u
 
 # ================================================================ TAHAP 5 bentuk
 cycle(1560, 1620, ["flat0", "flat1", "flat2", "flat1"], 8); chef.face(s, 1560, "happy"); sway(1560, 1615, 4, 12)
-loc(oil_bowl, [(1560, (0.18, 0.14, TOP)), (1585, (-0.75, 0.42, TOP))])
+loc(oil_bowl, [(1560, (0.02, 0.12, TOP)), (1585, (-0.75, 0.38, TOP))])
 # bagi adonan pakai scraper
 cycle(1620, 1680, ["scrape0", "scrape1", "scrape2", "scrape1"], 7)
-loc(scraper, [(1620, (0.18, 0.1, TOP + 0.22)), (1645, (0.18, 0.1, TOP + 0.1)),
-              (1665, (0.42, 0.18, TOP + 0.16)), (1685, (0.8, 0.36, TOP + 0.08))])
+loc(scraper, [(1620, (0.02, 0.08, TOP + 0.22)), (1645, (0.02, 0.08, TOP + 0.1)),
+              (1665, (0.28, 0.16, TOP + 0.16)), (1685, (0.8, 0.36, TOP + 0.08))])
 rot(scraper, [(1620, (0, 0, 0)), (1645, (18, 0, 0)), (1665, (-12, 0, 0))])
-loc(dough_piece, [(1660, (0.45, 0.16, TOP + 0.1)), (1690, (0.62, 0.28, TOP + 0.1))])
+loc(dough_piece, [(1660, (0.3, 0.14, TOP + 0.1)), (1690, (0.62, 0.28, TOP + 0.1))])
 scl(dough_flat, [(1620, (0.72, 0.8, 1.5)), (1680, (0.85, 0.9, 1.1)), (1770, (1.12, 1.08, 0.62)),
                  (1830, (0.75, 0.8, 0.55)), (1860, (0.3, 0.45, 0.4))])
 # pipihkan pakai rolling pin
 cycle(1680, 1770, ["flat0", "flat1", "flat2", "flat1"], 7); sway(1680, 1765, 4, 11)
-loc(pin, [(1680, (0.18, 0.26, TOP + 0.15)), (1710, (0.18, -0.08, TOP + 0.13)),
-          (1740, (0.18, 0.26, TOP + 0.15)), (1770, (0.18, -0.05, TOP + 0.13)),
+loc(pin, [(1680, (0.02, 0.24, TOP + 0.15)), (1710, (0.02, -0.1, TOP + 0.13)),
+          (1740, (0.02, 0.24, TOP + 0.15)), (1770, (0.02, -0.07, TOP + 0.13)),
           (1790, (-0.7, 0.42, TOP + 0.06))])
 for f in range(1680, 1771, 15):
     K(pin, "rotation_euler", f, math.radians((f - 1680) * 9), 0)
@@ -481,13 +478,13 @@ for f in range(1680, 1771, 15):
 cycle(1770, 1860, ["roll0", "roll1", "roll2", "roll3", "roll2", "roll1"], 8); chef.face(s, 1770, "smug")
 scl(roll_cyl, [(1770, (0.45, 0.45, 0.8)), (1820, (0.8, 0.8, 0.95)), (1860, (1, 1, 1)),
                (1895, (1, 1, 1)), (1915, (0.6, 0.6, 0.8))])
-loc(roll_cyl, [(1770, (0.18, -0.02, TOP + 0.08)), (1820, (0.18, 0.1, TOP + 0.11)),
-               (1860, (0.18, 0.18, TOP + 0.12)), (1895, (0.5, 0.12, TOP + 0.3)),
-               (1915, (0.6, 0.08, TOP + 0.3))])
+loc(roll_cyl, [(1770, (0.02, -0.04, TOP + 0.08)), (1820, (0.02, 0.08, TOP + 0.11)),
+               (1860, (0.02, 0.16, TOP + 0.12)), (1895, (0.28, 0.1, TOP + 0.3)),
+               (1915, (0.42, 0.06, TOP + 0.3))])
 rot(roll_cyl, [(1770, (0, 90, 0)), (1860, (260, 90, 0))])
 # oles loyang + masukkan gulungan
 cycle(1845, 1895, ["grease0", "grease1", "grease2"], 7)
-loc(pan, [(1845, (0.92, 0.28, TOP)), (1870, (0.6, 0.08, TOP))])
+loc(pan, [(1845, (0.85, 0.26, TOP)), (1870, (0.42, 0.06, TOP))])
 chef.pose(s, 1895, "holdWide"); chef.face(s, 1895, "happy")
 scl(pan_dough, [(1890, (0.7, 0.7, 0.6)), (1915, (1, 1, 0.75)), (1980, (1, 1, 0.8)),
                 (2100, (1.04, 1.05, 1.55)), (2160, (1.05, 1.06, 1.65)), (2385, (1.05, 1.06, 1.8))])
@@ -496,8 +493,8 @@ scl(pan_dough, [(1890, (0.7, 0.7, 0.6)), (1915, (1, 1, 0.75)), (1980, (1, 1, 0.8
 loc(chef.root, [(1920, (0, 0.34, 0)), (1950, (0.45, 0.34, 0)), (2130, (0.45, 0.34, 0)), (2160, (0.2, 0.34, 0))])
 chef.legs(s, 1924, "a"); chef.legs(s, 1936, "b"); chef.legs(s, 1948, "stand")
 cycle(1920, 1980, ["cloth0", "cloth1", "cloth2", "cloth1"], 9); chef.face(s, 1920, "happy")
-loc(cloth2, [(1920, (0.6, -0.18, 1.24)), (1955, (0.6, 0.05, TOP + 0.5)), (1980, (0.6, 0.08, TOP + 0.36)),
-             (2100, (0.6, 0.08, TOP + 0.55)), (2130, (0.92, 0.34, TOP + 0.12))])
+loc(cloth2, [(1920, (0.42, -0.18, 1.2)), (1955, (0.42, 0.03, TOP + 0.42)), (1980, (0.42, 0.06, TOP + 0.32)),
+             (2100, (0.42, 0.06, TOP + 0.44)), (2130, (0.92, 0.34, TOP + 0.12))])
 scl(cloth2, [(1920, (1.15, 0.75, 0.4)), (1980, (1.15, 0.75, 0.5)), (2100, (1.22, 0.8, 0.8)),
              (2130, (0.85, 0.6, 0.32))])
 chef.pose(s, 1980, "hip"); chef.face(s, 1980, "smug")
@@ -527,7 +524,7 @@ for f, lg in ((2224, "a"), (2238, "b"), (2250, "stand"), (2284, "a"), (2300, "b"
               (2494, "a"), (2514, "b"), (2534, "a"), (2545, "stand"), (2562, "a"), (2574, "b"), (2582, "stand")):
     chef.legs(s, f, lg)
 chef.pose(s, 2255, "holdWide"); chef.face(s, 2255, "happy")
-loc(pan, [(2220, (0.6, 0.08, TOP)), (2275, (0.6, 0.08, TOP)), (2295, (0.6, 0.2, 1.18)),
+loc(pan, [(2220, (0.42, 0.06, TOP)), (2275, (0.42, 0.06, TOP)), (2295, (0.42, 0.18, 1.1)),
           (2335, (1.45, 0.85, 1.12)), (2360, (1.62, 1.55, 0.92)), (2385, (1.62, 1.98, 0.9)),
           (2490, (1.62, 1.98, 0.9)), (2525, (1.62, 1.45, 0.98)), (2560, (1.15, 0.55, 1.15)),
           (2590, (0.45, 0.12, TOP)), (2640, (0.45, 0.12, TOP)), (2660, (0.88, 0.36, TOP))])
@@ -547,7 +544,6 @@ scl(oven_loaf, [(2385, (1, 1, 0.9)), (2490, (1.05, 1.06, 1.35)), (2660, (1.05, 1
 # sarung tangan panas, keluarkan
 chef.pose(s, 2490, "mittUp"); chef.face(s, 2490, "happy")
 cycle(2510, 2590, ["mittReach", "mittHold", "mittReach", "mittHold"], 10)
-dust(s, 2535, (1.62, 1.35, 0.98), n=4, size=0.22)
 chef.pose(s, 2590, "mittHold"); chef.face(s, 2590, "happy")
 
 # ================================================================ TAHAP 8 pendinginan + potong
@@ -558,8 +554,8 @@ cycle(2590, 2640, ["mittHold", "mittReach"], 12)
 loc(rack, [(2560, (-0.45, 0.05, TOP))])
 loc(loaf, [(2620, (0.45, 0.12, TOP + 0.28)), (2650, (-0.45, 0.05, TOP + 0.1)),
            (2685, (-0.45, 0.05, TOP + 0.1)), (2710, (0.12, 0.02, TOP + 0.05)),
-           (2820, (0.02, 0.02, TOP + 0.05)), (2860, (0.32, -0.22, 1.02)),
-           (2910, (0.34, -0.24, 1.06)), (2945, (-0.05, 0.02, TOP + 0.05)), (3000, (-0.05, 0.02, TOP + 0.05))])
+           (2820, (0.02, 0.02, TOP + 0.05)), (2860, (0.16, -0.22, 0.98)),
+           (2910, (0.18, -0.24, 1.02)), (2945, (-0.05, 0.02, TOP + 0.05)), (3000, (-0.05, 0.02, TOP + 0.05))])
 rot(loaf, [(2620, (0, 0, 0)), (2650, (0, 0, 180)), (2685, (0, 0, 180)), (2710, (0, 0, 0)),
            (2860, (0, 0, -4)), (2910, (0, 0, 4)), (2945, (0, 0, 0))])
 chef.pose(s, 2645, "mittUp"); chef.face(s, 2645, "happy")
@@ -574,15 +570,14 @@ for f in range(2685, 2821, 18):
     rot(knife, [(f, (0, -6, 0)), (f + 9, (0, 8, 0)), (f + 18, (0, -6, 0))])
 for i, sg in enumerate(slices):
     f0 = 2720 + i * 24
-    loc(sg, [(f0, (0.42 - i * 0.02, 0.02, TOP + 0.05)), (f0 + 18, (0.48 + i * 0.1, -0.04, TOP + 0.05)),
+    loc(sg, [(f0, (0.24 - i * 0.02, 0.02, TOP + 0.05)), (f0 + 18, (0.42 + i * 0.1, -0.04, TOP + 0.05)),
              (2945, (0.48 + i * 0.1, -0.04, TOP + 0.05)), (2975, (0.44 + i * 0.12, -0.1, TOP + 0.05))])
     rot(sg, [(f0, (0, 0, 0)), (f0 + 18, (0, -14 - i * 4, 0)), (2975, (0, -18 - i * 4, 0))])
-loc(knife, [(2820, (0.52, -0.02, TOP + 0.46)), (2840, (0.82, 0.3, TOP + 0.06))])
+loc(knife, [(2820, (0.3, -0.02, TOP + 0.4)), (2840, (0.82, 0.3, TOP + 0.06))])
 
 # ================================================================ TAHAP 9 hasil akhir
 chef.pose(s, 2825, "liftLoaf"); chef.face(s, 2825, "happy"); chef.lean(s, 2860, 3); chef.lean(s, 2910, -3)
 chef.pose(s, 2945, "presentR"); chef.face(s, 2945, "smug")
 chef.pose(s, 2972, "thumbs"); chef.face(s, 2972, "happy")
 cycle(2982, 3000, ["wave0", "wave1"], 9)
-dust(s, 2900, (0.1, -0.25, 0.98), n=3, size=0.22)
 log("scene built, total", TOTAL)

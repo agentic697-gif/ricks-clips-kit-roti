@@ -24,7 +24,7 @@ def glove(x, y, mitt=False):
                 f'<rect x="{x-30}" y="{y+18}" width="60" height="42" rx="12" fill="#F4E9CF" {SO(9)}/>'
                 f'<path d="M{x-42},{y+30} C{x-52},{y-30} {x-20},{y-62} {x+6},{y-58} C{x+38},{y-52} {x+48},{y-6} {x+40},{y+30}Z" fill="#C8322C" {SO(11)}/>'
                 f'<path d="M{x-24},{y-30} C{x-6},{y-40} {x+16},{y-38} {x+28},{y-24}" fill="none" stroke="#F4E9CF" stroke-width="8" stroke-linecap="round"/></g>')
-    return (f'<circle cx="{x}" cy="{y}" r="35" fill="#FFFFFF" {SO(10)}/>'
+    return (f'<circle cx="{x}" cy="{y}" r="43" fill="#FFFFFF" {SO(10)}/>'
             f'<path d="M{x-20},{y-14} q20,-12 40,0 M{x-22},{y+6} q22,-10 44,0" fill="none" stroke="#B9AFC9" stroke-width="6" stroke-linecap="round"/>')
 
 def arm(sx, sy, hx, hy, mitt=False):
@@ -33,8 +33,8 @@ def arm(sx, sy, hx, hy, mitt=False):
     out = -70 if sx < 370 else 70
     ex, ey = mx + out, my + 55
     p = f'M{sx},{sy} Q{ex:.0f},{ey:.0f} {hx},{hy}'
-    return (f'<path d="{p}" {L} stroke-width="56"/>'
-            f'<path d="{p}" fill="none" stroke="#FFFFFF" stroke-width="40" stroke-linecap="round"/>'
+    return (f'<path d="{p}" {L} stroke-width="66"/>'
+            f'<path d="{p}" fill="none" stroke="#FFFFFF" stroke-width="50" stroke-linecap="round"/>'
             f'<path d="{p}" fill="none" stroke="#D6CCE0" stroke-width="12" stroke-linecap="round" opacity="0.7"/>'
             + glove(hx, hy, mitt))
 
