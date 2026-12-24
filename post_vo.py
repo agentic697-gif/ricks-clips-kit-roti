@@ -16,14 +16,14 @@ for s in segs:
 fc = []
 for i, s in enumerate(segs, start=1):
     ms = int(s["start"] * 1000)
-    fc.append(f"[{i}:a]aresample=44100,adelay={ms}:all=1,apad=whole_dur={DUR}[v{i}]")
+    fc.append(f"[{i}:a]aresample=44100,loudnorm=I=-16:TP=-1.5:LRA=11,"
+              f"adelay={ms}:all=1,apad=whole_dur={DUR}[v{i}]")
 fc.append("".join(f"[v{i}]" for i in range(1, len(segs) + 1))
-          + f"amix=inputs={len(segs)}:duration=first:normalize=0,"
-            "acompressor=threshold=-18dB:ratio=3:attack=10:release=200,volume=1.5,asplit=2[vo][vosc]")
-fc.append("[0:a]aresample=44100,volume=0.9[bed]")
-fc.append("[bed][vosc]sidechaincompress=threshold=0.015:ratio=10:attack=15:release=450:makeup=1[duck]")
+          + f"amix=inputs={len(segs)}:duration=first:normalize=0,asplit=2[vo][vosc]")
+fc.append("[0:a]aresample=44100,volume=0.32[bed]")
+fc.append("[bed][vosc]sidechaincompress=threshold=0.01:ratio=12:attack=15:release=450[duck]")
 fc.append(f"[duck][vo]amix=inputs=2:duration=first:normalize=0,"
-          f"loudnorm=I=-14:TP=-1.2:LRA=11,atrim=0:{DUR}[a]")
+          f"volume=1.35,alimiter=limit=0.89,atrim=0:{DUR}[a]")
 
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs,
                 "-filter_complex", ";".join(fc),
