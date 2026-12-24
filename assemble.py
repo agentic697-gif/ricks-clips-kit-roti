@@ -9,6 +9,7 @@ head = rd("kit/part_head.py").replace(
     "LEN = {1: 94, 2: 89, 3: 99, 4: 91, 5: 96, 6: 96, 7: 55, 8: 97, 9: 144, 10: 58, 11: 145, 12: 105}",
     "LEN = {1: 3000}")
 head = head.replace('tryset(ee, "taa_render_samples", 32)', 'tryset(ee, "taa_render_samples", 4)')
+head = head.replace("HEADS = 1.2", "HEADS = 1.02")
 tail = rd("kit/part_tail.py").replace('f"tower_{TAG}.blend"', 'f"roti_{TAG}.blend"')
 i = tail.index('        for s in (int(x) for x in ARG.split(",")):')
 j = tail.index("except Exception:", i)
