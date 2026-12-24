@@ -168,15 +168,15 @@ put(box("doorglass", -0.32, 0.32, -0.045, -0.02, 0.16, 0.64, M("glassM", "#3A2A2
 put(lcyl("doorhandle", 0.025, 0.8, STEEL), oven_door, (0, -0.09, 0.72), r=(0, 90, 0))
 
 # stainless work island (open frame so chef legs/shoes stay visible)
-box("islandtop", -1.02, 1.02, -0.42, 0.44, 0.78, 0.84, STEEL)
-box("islandedge", -1.02, 1.02, -0.44, -0.4, 0.68, 0.84, STEELD)
+box("islandtop", -1.02, 1.02, -0.42, 0.44, 0.6, 0.66, STEEL)
+box("islandedge", -1.02, 1.02, -0.44, -0.4, 0.5, 0.66, STEELD)
 for i, (lx, ly) in enumerate(((-0.94, -0.32), (0.94, -0.32), (-0.94, 0.36), (0.94, 0.36))):
-    box(f"islandleg{i}", lx - 0.035, lx + 0.035, ly - 0.035, ly + 0.035, 0, 0.78, STEELD)
-box("islandshelf", -0.97, 0.97, -0.36, 0.4, 0.13, 0.16, STEELD)
+    box(f"islandleg{i}", lx - 0.035, lx + 0.035, ly - 0.035, ly + 0.035, 0, 0.6, STEELD)
+box("islandshelf", -0.97, 0.97, -0.36, 0.4, 0.015, 0.04, STEELD)
 for i, bx in enumerate(()):
     b = lcyl(f"shelfbowl{i}", 0.17, 0.11, M(f"shelfM{i}", ["#E8B84A", "#7FB3A8", "#C86A4A", "#E4D4B4"][i], 0.5), r_top=0.2, ink=0.005)
     b.location = (bx, 0.08, 0.32)
-TOP = 0.84
+TOP = 0.66
 
 # ---------------------------------------------------------------- ingredients
 def bowl_prop(name, p, r, h, mat, fill_hex, fill_h=0.75):
@@ -225,12 +225,12 @@ show(mixer, -45); show(mix_head, -45); show(mix_bowl, -45); show(mix_hook, -45)
 def stream(name, p, hexc, r=0.035):
     o = lcyl(name, r, 0.42, M(name + "M", hexc, 0.3, alpha=0.8), r_top=r * 1.7)
     o.location = p; return o
-flour_stream = stream("flourStream", (-0.34, 0.3, TOP + 0.55), "#FFFFFF", 0.05)
-water_stream = stream("waterStream", (-0.34, 0.3, TOP + 0.55), "#5AA8D8", 0.028)
+flour_stream = stream("flourStream", (-0.34, 0.3, TOP + 0.42), "#FFFFFF", 0.05)
+water_stream = stream("waterStream", (-0.34, 0.3, TOP + 0.42), "#5AA8D8", 0.028)
 sprinkles = []
 for i in range(14):
     sp_ = ball(f"sprinkle{i}", 0.016, M(f"sprM{i}", "#D8B878", 0.8))
-    sp_.location = (-0.34 + RND.uniform(-0.13, 0.13), 0.3 + RND.uniform(-0.1, 0.1), TOP + 0.62)
+    sp_.location = (-0.34 + RND.uniform(-0.13, 0.13), 0.3 + RND.uniform(-0.1, 0.1), TOP + 0.48)
     sprinkles.append(sp_)
 egg_half_l = ball("eggHalfL", 0.07, M("shellM", "#F6E3C2", 0.5), ink=0.006)
 egg_half_r = ball("eggHalfR", 0.07, M("shellM2", "#F6E3C2", 0.5), ink=0.006)
@@ -364,42 +364,42 @@ chef.legs(s, 484, "a"); chef.legs(s, 496, "b"); chef.legs(s, 508, "stand")
 chef.legs(s, 884, "a"); chef.legs(s, 896, "b"); chef.legs(s, 905, "stand")
 # tepung dituang ke mangkuk mixer
 cycle(480, 555, ["pour0", "pour1", "pour2", "pour1"], 8); sway(480, 550, 3, 12)
-loc(ING['flour'], [(480, ING_HOME['flour']), (500, (-0.34, 0.28, 1.62)), (545, (-0.34, 0.28, 1.62)),
+loc(ING['flour'], [(480, ING_HOME['flour']), (500, (-0.34, 0.28, 0.92)), (545, (-0.34, 0.28, 0.92)),
                    (565, (-0.88, 0.36, TOP))])
 rot(ING['flour'], [(480, (0, 0, 0)), (508, (0, 0, -115)), (540, (0, 0, -125)), (560, (0, 0, 0))])
 scl(flour_stream, [(500, (0.2, 0.2, 0.2)), (512, (1, 1, 1)), (542, (1, 1, 1)), (552, (0.1, 0.1, 0.1))])
-dust(s, 520, (-0.34, 0.25, 1.35), n=3, size=0.22)
+dust(s, 520, (-0.34, 0.25, 0.98), n=3, size=0.22)
 scl(mix_contents, [(480, (0.2, 0.2, 0.1)), (545, (1, 1, 0.45))])
 # gula + susu bubuk
 cycle(555, 615, ["pour0", "pour1", "pour2"], 8)
-loc(ING['sugar'], [(555, ING_HOME['sugar']), (572, (-0.34, 0.28, 1.58)), (592, (-0.34, 0.28, 1.58)),
+loc(ING['sugar'], [(555, ING_HOME['sugar']), (572, (-0.34, 0.28, 0.9)), (592, (-0.34, 0.28, 0.9)),
                    (605, (-0.72, 0.38, TOP))])
 rot(ING['sugar'], [(555, (0, 0, 0)), (578, (0, 0, -120)), (600, (0, 0, 0))])
-loc(ING['milk'], [(580, ING_HOME['milk']), (595, (-0.34, 0.28, 1.58)), (608, (-0.34, 0.28, 1.58)),
+loc(ING['milk'], [(580, ING_HOME['milk']), (595, (-0.34, 0.28, 0.9)), (608, (-0.34, 0.28, 0.9)),
                   (618, (-0.55, 0.4, TOP))])
 rot(ING['milk'], [(580, (0, 0, 0)), (600, (0, 0, -120)), (614, (0, 0, 0))])
 # ragi ditabur
 cycle(615, 660, ["sprinkle0", "sprinkle1", "sprinkle2", "sprinkle1"], 6)
-loc(ING['yeast'], [(615, ING_HOME['yeast']), (628, (-0.1, 0.1, 1.3)), (652, (-0.1, 0.1, 1.3)),
+loc(ING['yeast'], [(615, ING_HOME['yeast']), (628, (-0.1, 0.1, 1.05)), (652, (-0.1, 0.1, 1.05)),
                    (665, (-0.38, 0.4, TOP))])
 for i, sp_ in enumerate(sprinkles):
     x0, y0 = sp_.location.x, sp_.location.y
-    loc(sp_, [(618 + i % 5, (x0, y0, TOP + 0.66)), (640 + i % 5, (x0, y0, TOP + 0.34)),
-              (642 + i % 5, (x0, y0, TOP + 0.66)), (658, (x0, y0, TOP + 0.36))])
+    loc(sp_, [(618 + i % 5, (x0, y0, TOP + 0.5)), (640 + i % 5, (x0, y0, TOP + 0.3)),
+              (642 + i % 5, (x0, y0, TOP + 0.5)), (658, (x0, y0, TOP + 0.36))])
 # telur dipecah
 chef.pose(s, 660, "crack0"); chef.face(s, 660, "smug")
 loc(ING['egg'], [(660, ING_HOME['egg']), (675, (0.68, 0.38, TOP))])
 loc(egg_ball, [(660, (0, 0, 0.13)), (672, (0, 0, 0.13))])
 show(egg_ball, -45, 672)
-loc(egg_half_l, [(672, (-0.36, 0.28, 1.52)), (700, (-0.5, 0.26, 1.56)), (722, (-0.62, 0.3, 1.2))])
-loc(egg_half_r, [(672, (-0.32, 0.28, 1.52)), (700, (-0.18, 0.26, 1.56)), (722, (-0.05, 0.3, 1.2))])
+loc(egg_half_l, [(672, (-0.36, 0.28, 1.04)), (700, (-0.5, 0.26, 1.08)), (722, (-0.62, 0.3, 0.85))])
+loc(egg_half_r, [(672, (-0.32, 0.28, 1.04)), (700, (-0.18, 0.26, 1.08)), (722, (-0.05, 0.3, 0.85))])
 scl(egg_half_l, [(672, (0.7, 0.7, 0.9))]); scl(egg_half_r, [(672, (0.7, 0.7, 0.9))])
 rot(egg_half_l, [(672, (0, 0, 40)), (700, (0, 0, 75))]); rot(egg_half_r, [(672, (0, 0, -40)), (700, (0, 0, -75))])
 cycle(672, 722, ["crack0", "crack1", "crack2"], 9)
-loc(yolk, [(678, (-0.34, 0.28, 1.5)), (705, (-0.34, 0.28, 1.28)), (714, (-0.34, 0.28, 1.24))])
+loc(yolk, [(678, (-0.34, 0.28, 1.02)), (705, (-0.34, 0.28, 0.92)), (714, (-0.34, 0.28, 0.9))])
 # air hangat sedikit-sedikit
 cycle(722, 782, ["pour0", "pour1", "pour2", "pour1"], 8)
-loc(ING['water'], [(722, ING_HOME['water']), (738, (-0.3, 0.26, 1.66)), (768, (-0.3, 0.26, 1.66)),
+loc(ING['water'], [(722, ING_HOME['water']), (738, (-0.3, 0.26, 1.3)), (768, (-0.3, 0.26, 1.3)),
                    (785, (-0.9, 0.34, TOP))])
 rot(ING['water'], [(722, (0, 0, 0)), (745, (0, 0, -72)), (765, (0, 0, -82)), (782, (0, 0, 0))])
 scl(water_stream, [(738, (0.2, 0.2, 0.2)), (748, (1, 1, 1)), (768, (1, 1, 1)), (778, (0.1, 0.1, 0.1))])
@@ -413,9 +413,9 @@ scl(mix_contents, [(790, (1, 1, 0.45)), (850, (0.92, 0.92, 0.62)), (900, (0.85, 
 mix_contents.data.materials[0] = M("mixDoughM", "#F3DFB8", 0.85)
 # garam + mentega, kecepatan naik
 cycle(828, 872, ["sprinkle0", "sprinkle1", "pour1", "pour2"], 8)
-loc(ING['salt'], [(828, ING_HOME['salt']), (842, (-0.12, 0.12, 1.32)), (858, (-0.12, 0.12, 1.32)),
+loc(ING['salt'], [(828, ING_HOME['salt']), (842, (-0.12, 0.12, 1.06)), (858, (-0.12, 0.12, 1.06)),
                   (870, (-0.2, 0.4, TOP))])
-loc(ING['butter'], [(845, ING_HOME['butter']), (860, (-0.34, 0.26, 1.55)), (878, (-0.34, 0.26, 1.5)),
+loc(ING['butter'], [(845, ING_HOME['butter']), (860, (-0.34, 0.26, 1.2)), (878, (-0.34, 0.26, 1.16)),
                     (892, (0.45, 0.4, TOP))])
 rot(ING['butter'], [(845, (0, 0, 0)), (868, (0, 0, -95)), (888, (0, 0, 0))])
 cycle(872, 900, ["mix0", "mix1", "mix2"], 7); chef.face(s, 872, "happy")
@@ -430,7 +430,7 @@ cycle(900, 1140, ["knead0", "knead1", "knead2", "knead3"], 6); sway(900, 1135, 5
 for f in range(900, 1141, 24):
     scl(dough_knead, [(f, (1.0, 1.0, 0.72)), (f + 12, (1.18, 1.1, 0.52)), (f + 24, (1.0, 1.0, 0.72))])
     rot(dough_knead, [(f, (0, 0, f % 90)), (f + 24, (0, 0, (f % 90) + 28))])
-dust(s, 960, (0.18, 0.1, 1.15), n=3, size=0.22)
+dust(s, 960, (0.18, 0.1, 0.98), n=3, size=0.22)
 # windowpane
 chef.pose(s, 1140, "window0"); chef.face(s, 1140, "sus")
 cycle(1145, 1235, ["window0", "window1", "window2", "window1"], 11)
@@ -449,7 +449,7 @@ scl(dough_ball, [(1230, (0.9, 0.9, 0.8)), (1425, (0.95, 0.95, 0.85)),
                  (1530, (1.55, 1.55, 1.45)), (1560, (1.6, 1.6, 1.5)), (1620, (1.35, 1.35, 0.7))])
 cycle(1320, 1365, ["round0", "round1", "round2", "round3"], 6)
 cycle(1365, 1425, ["cloth0", "cloth1", "cloth2", "cloth1"], 9)
-loc(cloth1, [(1365, (0.18, -0.15, 1.62)), (1400, (0.18, 0.1, TOP + 0.42)), (1425, (0.18, 0.14, TOP + 0.34)),
+loc(cloth1, [(1365, (0.18, -0.15, 1.22)), (1400, (0.18, 0.1, TOP + 0.42)), (1425, (0.18, 0.14, TOP + 0.3)),
              (1530, (0.18, 0.14, TOP + 0.52)), (1545, (0.75, 0.35, TOP + 0.12))])
 scl(cloth1, [(1365, (1, 1, 0.4)), (1425, (1, 1, 0.55)), (1530, (1.35, 1.35, 0.85)), (1545, (0.9, 0.9, 0.35))])
 chef.pose(s, 1425, "hip"); chef.face(s, 1425, "smug")
@@ -496,7 +496,7 @@ scl(pan_dough, [(1890, (0.7, 0.7, 0.6)), (1915, (1, 1, 0.75)), (1980, (1, 1, 0.8
 loc(chef.root, [(1920, (0, 0.34, 0)), (1950, (0.45, 0.34, 0)), (2130, (0.45, 0.34, 0)), (2160, (0.2, 0.34, 0))])
 chef.legs(s, 1924, "a"); chef.legs(s, 1936, "b"); chef.legs(s, 1948, "stand")
 cycle(1920, 1980, ["cloth0", "cloth1", "cloth2", "cloth1"], 9); chef.face(s, 1920, "happy")
-loc(cloth2, [(1920, (0.6, -0.18, 1.66)), (1955, (0.6, 0.05, TOP + 0.5)), (1980, (0.6, 0.08, TOP + 0.36)),
+loc(cloth2, [(1920, (0.6, -0.18, 1.24)), (1955, (0.6, 0.05, TOP + 0.5)), (1980, (0.6, 0.08, TOP + 0.36)),
              (2100, (0.6, 0.08, TOP + 0.55)), (2130, (0.92, 0.34, TOP + 0.12))])
 scl(cloth2, [(1920, (1.15, 0.75, 0.4)), (1980, (1.15, 0.75, 0.5)), (2100, (1.22, 0.8, 0.8)),
              (2130, (0.85, 0.6, 0.32))])
@@ -547,7 +547,7 @@ scl(oven_loaf, [(2385, (1, 1, 0.9)), (2490, (1.05, 1.06, 1.35)), (2660, (1.05, 1
 # sarung tangan panas, keluarkan
 chef.pose(s, 2490, "mittUp"); chef.face(s, 2490, "happy")
 cycle(2510, 2590, ["mittReach", "mittHold", "mittReach", "mittHold"], 10)
-dust(s, 2535, (1.62, 1.35, 1.25), n=4, size=0.22)
+dust(s, 2535, (1.62, 1.35, 0.98), n=4, size=0.22)
 chef.pose(s, 2590, "mittHold"); chef.face(s, 2590, "happy")
 
 # ================================================================ TAHAP 8 pendinginan + potong
@@ -564,13 +564,13 @@ rot(loaf, [(2620, (0, 0, 0)), (2650, (0, 0, 180)), (2685, (0, 0, 180)), (2710, (
            (2860, (0, 0, -4)), (2910, (0, 0, 4)), (2945, (0, 0, 0))])
 chef.pose(s, 2645, "mittUp"); chef.face(s, 2645, "happy")
 cycle(2650, 2685, ["workA", "workB", "workC"], 8)
-dust(s, 2660, (-0.45, 0.0, 1.35), n=4, size=0.22)
-dust(s, 2695, (0.18, 0.0, 1.4), n=3, size=0.22)
+dust(s, 2660, (-0.45, 0.0, 0.98), n=4, size=0.22)
+dust(s, 2695, (0.18, 0.0, 0.98), n=3, size=0.22)
 # potong roti, irisan terpisah
 chef.face(s, 2685, "smug")
 cycle(2685, 2820, ["cut0", "cut1", "cut2", "cut3", "cut2", "cut1"], 6); sway(2685, 2815, 3, 12)
 for f in range(2685, 2821, 18):
-    loc(knife, [(f, (0.52, -0.02, TOP + 0.46)), (f + 9, (0.62, -0.02, TOP + 0.34)), (f + 18, (0.52, -0.02, TOP + 0.46))])
+    loc(knife, [(f, (0.52, -0.02, TOP + 0.46)), (f + 9, (0.62, -0.02, TOP + 0.3)), (f + 18, (0.52, -0.02, TOP + 0.46))])
     rot(knife, [(f, (0, -6, 0)), (f + 9, (0, 8, 0)), (f + 18, (0, -6, 0))])
 for i, sg in enumerate(slices):
     f0 = 2720 + i * 24
@@ -584,5 +584,5 @@ chef.pose(s, 2825, "liftLoaf"); chef.face(s, 2825, "happy"); chef.lean(s, 2860, 
 chef.pose(s, 2945, "presentR"); chef.face(s, 2945, "smug")
 chef.pose(s, 2972, "thumbs"); chef.face(s, 2972, "happy")
 cycle(2982, 3000, ["wave0", "wave1"], 9)
-dust(s, 2900, (0.1, -0.25, 1.55), n=3, size=0.22)
+dust(s, 2900, (0.1, -0.25, 0.98), n=3, size=0.22)
 log("scene built, total", TOTAL)
